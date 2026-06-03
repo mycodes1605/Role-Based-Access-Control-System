@@ -1,0 +1,224 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Detailed Level 1 DFD - RBAC">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- TITLE -->
+
+        <mxCell id="title"
+        value="DETAILED LEVEL 1 DATA FLOW DIAGRAM - ROLE BASED ACCESS CONTROL SYSTEM"
+        style="text;html=1;fontSize=26;fontStyle=1;strokeColor=none;fillColor=none;"
+        vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="1100" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- EXTERNAL ENTITIES -->
+
+        <mxCell id="user"
+        value="Employee / User"
+        style="shape=rectangle;rounded=1;fillColor=#dae8fc;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="150" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="manager"
+        value="Manager"
+        style="shape=rectangle;rounded=1;fillColor=#d5e8d4;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="150" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="admin"
+        value="Admin"
+        style="shape=rectangle;rounded=1;fillColor=#f8cecc;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="150" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- PROCESSES -->
+
+        <mxCell id="p1"
+        value="1.0 Login &amp; Authentication"
+        style="ellipse;fillColor=#fff2cc;fontSize=15;fontStyle=1;"
+        vertex="1" parent="1">
+          <mxGeometry x="350" y="80" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p2"
+        value="2.0 User Verification"
+        style="ellipse;fillColor=#dae8fc;fontSize=15;fontStyle=1;"
+        vertex="1" parent="1">
+          <mxGeometry x="350" y="220" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3"
+        value="3.0 Role Assignment"
+        style="ellipse;fillColor=#d5e8d4;fontSize=15;fontStyle=1;"
+        vertex="1" parent="1">
+          <mxGeometry x="350" y="360" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p4"
+        value="4.0 Permission Validation"
+        style="ellipse;fillColor=#e1d5e7;fontSize=15;fontStyle=1;"
+        vertex="1" parent="1">
+          <mxGeometry x="350" y="500" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p5"
+        value="5.0 Resource Access / Operation"
+        style="ellipse;fillColor=#f5f5f5;fontSize=15;fontStyle=1;"
+        vertex="1" parent="1">
+          <mxGeometry x="350" y="640" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p6"
+        value="6.0 Activity Logging"
+        style="ellipse;fillColor=#f8cecc;fontSize=15;fontStyle=1;"
+        vertex="1" parent="1">
+          <mxGeometry x="350" y="780" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- DATABASES -->
+
+        <mxCell id="db1"
+        value="User Database"
+        style="shape=cylinder;fillColor=#dae8fc;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="900" y="80" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="db2"
+        value="Role Database"
+        style="shape=cylinder;fillColor=#d5e8d4;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="900" y="240" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="db3"
+        value="Permission Database"
+        style="shape=cylinder;fillColor=#e1d5e7;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="900" y="400" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="db4"
+        value="Session Database"
+        style="shape=cylinder;fillColor=#fff2cc;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="900" y="560" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="db5"
+        value="Audit Logs Database"
+        style="shape=cylinder;fillColor=#f8cecc;fontSize=14;"
+        vertex="1" parent="1">
+          <mxGeometry x="900" y="720" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- CONNECTIONS -->
+
+        <mxCell id="e1"
+        value="Enter Credentials"
+        style="endArrow=block;"
+        edge="1" parent="1" source="user" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2"
+        value="Validate Credentials"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p1" target="db1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3"
+        value="Verified User"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4"
+        value="Fetch User Details"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p2" target="db1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5"
+        value="Assign Roles"
+        style="endArrow=block;"
+        edge="1" parent="1" source="manager" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6"
+        value="Store / Fetch Roles"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p3" target="db2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7"
+        value="Access Request"
+        style="endArrow=block;"
+        edge="1" parent="1" source="user" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e8"
+        value="Check Permissions"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p4" target="db3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e9"
+        value="Session Validation"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p4" target="db4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e10"
+        value="Permission Granted"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p4" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e11"
+        value="Perform CRUD Operations"
+        style="endArrow=block;"
+        edge="1" parent="1" source="admin" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e12"
+        value="Store Activity Logs"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p5" target="p6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e13"
+        value="Save Logs"
+        style="endArrow=block;"
+        edge="1" parent="1" source="p6" target="db5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e14"
+        value="Access Granted / Denied"
+        style="dashed=1;endArrow=open;"
+        edge="1" parent="1" source="p5" target="user">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
